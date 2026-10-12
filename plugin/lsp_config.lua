@@ -104,6 +104,8 @@ vim.lsp.config('lua_ls', {
 })
 
 vim.lsp.config('rust_analyzer', {
+  -- The cargo-bin proxy follows the project toolchain, which omits rust-analyzer.
+  cmd = { 'rustup', 'run', 'stable', 'rust-analyzer' },
   settings = {
     ['rust-analyzer'] = {
       diagnostics = {
