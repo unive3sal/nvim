@@ -1,18 +1,15 @@
-local img_file = io.open('./asciiart/two_swords.txt', 'r')
-local ascii_img = {}
+local art_path = vim.fn.stdpath('config') .. '/asciiart/two_swords.txt'
+local art = vim.fn.filereadable(art_path) == 1 and vim.fn.readfile(art_path) or {}
 
-if img_file then
-  for line in img_file:lines() do
-    table.insert(ascii_img, line)
-  end
-  img_file:close()
-end
+-- Keep the motto above the recent lists when a full dashboard would scroll.
+local compact = vim.o.lines < 40 and #art > 0
 
 require'dashboard'.setup {
   theme = 'hyper',
   config = {
     week_header = {
-     enable = true,
+      enable = true,
+      append = compact and art or nil,
     },
     shortcut = {
       {
@@ -37,11 +34,11 @@ require'dashboard'.setup {
       },
     },
     packages = {
-      enable = true
+      enable = not compact,
     },
     project = {
       action = 'FzfLua files ',
     },
-    footer = ascii_img,
+    footer = compact and {} or art,
   },
 }
